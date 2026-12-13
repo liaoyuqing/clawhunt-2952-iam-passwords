@@ -9,3 +9,9 @@ reports/
 .env
 .env.*
 !.env.example
+
+# internal review notes / session scratch (not part of the published tree)
+REVIEW.md
+REVIEW-ROUND-*.md
+session-id.txt
+clean/

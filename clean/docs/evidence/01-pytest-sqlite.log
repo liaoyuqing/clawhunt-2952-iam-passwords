@@ -1,0 +1,7 @@
+﻿target: SQLite in-memory database (no TEST_DATABASE_URL set)
+BCRYPT_COST for this run=4 (the conftest default for tests)
+command: python -m pytest -q -p no:randomly
+
+    + FullyQualifiedErrorId : NativeCommandError
+36 passed in 4.55s
+PYTEST_EXIT=0

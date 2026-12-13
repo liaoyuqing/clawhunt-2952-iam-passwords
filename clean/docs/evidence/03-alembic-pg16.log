@@ -1,0 +1,19 @@
+﻿command: python -m alembic upgrade head
+python : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+At line:1 char:288
++ ... alembic-pg16.log"; $out = python -m alembic upgrade head 2>&1 | Out-S ...
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261213_0001, create iam_users and password_history
+ALEMBIC_EXIT=0
+command: python scripts/check_schema.py
+engine_version=PostgreSQL 16.16
+tables=alembic_version,iam_users,password_history
+iam_users_columns=id,org_id,site_id,username,mobile,password_hash,password_changed_at,password_rehashed_at,must_change_password,is_active,created_at,created_by,updated_at,deleted_at
+iam_users_rows=0
+password_history_columns=id,org_id,site_id,user_id,password_hash,created_at,created_by,updated_at,deleted_at
+password_history_rows=0
+SCHEMA_EXIT=0

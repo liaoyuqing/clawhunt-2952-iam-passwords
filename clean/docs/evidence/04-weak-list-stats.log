@@ -1,0 +1,13 @@
+﻿command: python scripts/weak_list_stats.py
+file=app/iam/data/weak_passwords.txt
+file_bytes=117457
+lines=9480
+nonempty_lines=9480
+distinct_entries=9480
+duplicate_entries=0
+shortest=4
+longest=19
+ascii_only=True
+blank_lines=0
+untrimmed_lines=0
+WC_LIST_EXIT=0
