@@ -1,0 +1,28 @@
+target: PostgreSQL 16 scratch database on the shared PG16 instance (host redacted)
+command: python tools/_tmp/pg2952_scratch.py drop iam2952_evidence
+dropped=iam2952_evidence
+EXIT=0
+command: python tools/_tmp/pg2952_scratch.py create iam2952_evidence
+created=iam2952_evidence
+EXIT=0
+command: alembic upgrade head (APP_DATABASE_URL = scratch database)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261213_0001, create iam_users and password_history
+EXIT=0
+command: pytest tests/iam/test_passwords.py -q --junitxml=docs/evidence/junit-iam-004.xml
+................                                                         [100%]
+- generated xml file: E:\AI鎺ュ崟\Clawhunt-5\delivery\work\2952\docs\evidence\junit-iam-004.xml -
+16 passed in 9.01s
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+EXIT=0
+command: python scripts/check_schema.py (after the run)
+engine_version=PostgreSQL 16.16
+tables=alembic_version
+EXIT=0
+command: python tools/_tmp/pg2952_scratch.py drop iam2952_evidence (cleanup)
+dropped=iam2952_evidence
+EXIT=0

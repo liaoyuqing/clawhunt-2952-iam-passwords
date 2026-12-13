@@ -1,0 +1,5 @@
+﻿command: python scripts/cost_timing.py   (one hash and one verify at cost 12)
+hash_cost12_seconds=0.292
+verify_cost12_seconds=0.277
+verified=True
+EXIT=0

@@ -1,0 +1,29 @@
+﻿command: python scripts/reverse_control.py   (run three times to show the outcome is stable)
+
+--- run 1 ---
+defect | baseline_exit | mutated_exit | verdict | expected failure
+no_prehash | 0 | 1 | caught | AC3: two passwords sharing the first 72 bytes would verify as equal
+no_rehash_upgrade | 0 | 1 | caught | AC2: cost 10 hash stays at cost 10 after a successful login
+first_code_only | 0 | 1 | caught | AC1: only the first violated rule reaches the frontend
+write_before_old_password_check | 0 | 1 | caught | AC4: a wrong current password still appends a history row
+cases=4 failures=0
+REVERSE_EXIT=0
+
+--- run 2 ---
+defect | baseline_exit | mutated_exit | verdict | expected failure
+no_prehash | 0 | 1 | caught | AC3: two passwords sharing the first 72 bytes would verify as equal
+no_rehash_upgrade | 0 | 1 | caught | AC2: cost 10 hash stays at cost 10 after a successful login
+first_code_only | 0 | 1 | caught | AC1: only the first violated rule reaches the frontend
+write_before_old_password_check | 0 | 1 | caught | AC4: a wrong current password still appends a history row
+cases=4 failures=0
+REVERSE_EXIT=0
+
+--- run 3 ---
+defect | baseline_exit | mutated_exit | verdict | expected failure
+no_prehash | 0 | 1 | caught | AC3: two passwords sharing the first 72 bytes would verify as equal
+no_rehash_upgrade | 0 | 1 | caught | AC2: cost 10 hash stays at cost 10 after a successful login
+first_code_only | 0 | 1 | caught | AC1: only the first violated rule reaches the frontend
+write_before_old_password_check | 0 | 1 | caught | AC4: a wrong current password still appends a history row
+cases=4 failures=0
+REVERSE_EXIT=0
+

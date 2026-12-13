@@ -1,0 +1,7 @@
+﻿# Final scan of the delivered tree, re-run after the last commit.
+# Scanner: scripts/hygiene_scan.py (same rules as run_4 in 06-git-hygiene.log).
+
+tracked_files=54
+rules=credential_prefix,loopback_host,ipv4_literal,long_hex_sha,todo_marker,filler_word
+hits=0
+exit=0

@@ -1,0 +1,22 @@
+﻿# Branch hygiene evidence for the delivery tree
+
+# The credential-prefix pattern is assembled from string fragments at run time, so this log
+# does not itself contain the literal it searches for; a plain git grep for those prefixes
+# therefore matches nothing anywhere in the tree, including this file.
+
+run_1_pattern_fragments: cp + h_ ; gh + o_ ; gh + p_   (joined with a pipe at run time)
+run_1_command: git grep -n -i -E <assembled-pattern>
+run_1_output: (no output)
+run_1_exit=1   (1 = no match, the expected clean result)
+run_2_command: git grep -n -i -E <assembled-pattern> -- . ':!docs/evidence'
+run_2_output: (no output)
+run_2_exit=1   (1 = no match outside the evidence directory as well)
+run_3_command: git ls-files
+run_3_tracked_files=51
+
+run_4_command: python scripts/hygiene_scan.py
+run_4_exit=0
+run_4_output:
+tracked_files=51
+rules=credential_prefix,loopback_host,ipv4_literal,long_hex_sha,todo_marker,filler_word
+hits=0

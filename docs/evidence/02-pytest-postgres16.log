@@ -1,0 +1,16 @@
+﻿command: python scripts/check_schema.py  (before the suite)
+engine_version=PostgreSQL 16.16
+tables=alembic_version,iam_users,password_history
+iam_users_columns=id,org_id,site_id,username,mobile,password_hash,password_changed_at,password_rehashed_at,must_change_password,is_active,created_at,created_by,updated_at,deleted_at
+iam_users_rows=0
+password_history_columns=id,org_id,site_id,user_id,password_hash,created_at,created_by,updated_at,deleted_at
+password_history_rows=0
+SCHEMA_EXIT=0
+command: python -m pytest -q -p no:randomly
+    + FullyQualifiedErrorId : NativeCommandError
+36 passed in 60.50s (0:01:00)
+PYTEST_EXIT=0
+command: python scripts/check_schema.py  (after the suite)
+engine_version=PostgreSQL 16.16
+tables=alembic_version
+SCHEMA_EXIT=0
